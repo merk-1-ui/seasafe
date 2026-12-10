@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SeaSafe | Marine Weather Dashboard</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+<div class="app-shell">
+
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">≈</div>
+      <div>
+        <strong>SeaSafe</strong>
+        <small>MARINE WEATHER</small>
+      </div>
+    </div>
+
+    <div class="sidebar-label">WORKSPACE</div>
+
+    <a class="nav-item active" href="#overview"><span>▦</span> Overview</a>
+    <a class="nav-item" href="#marine"><span>〰</span> Marine conditions</a>
+    <a class="nav-item" href="#forecast"><span>◷</span> Forecast</a>
+    <a class="nav-item" href="#trends"><span>⌁</span> Weather trends</a>
+    <a class="nav-item" href="#safety"><span>⚑</span> Safety guide</a>
+
+    <div class="sidebar-bottom">
+      <div class="mini-weather">
+        <span class="mini-icon">☀</span>
+        <div>
+          <b>Plan smart.</b>
+          <small>Return safely.</small>
+        </div>
+      </div>
+
+      <p>
+        Forecasts are guidance, not navigation data.
+        Always follow official marine advisories and coast guard instructions.
+      </p>
+    </div>
+  </aside>
+
+  <main class="main-content" id="overview">
+
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">FISHING CONDITIONS</p>
+        <h1>Marine Weather Dashboard</h1>
+        <p class="subheading">Check the sky and sea before heading out.</p>
+      </div>
+
+      <div class="top-actions">
+        <span class="live-dot" id="connectionStatus">Connecting</span>
+        <button class="icon-button" id="refreshBtn" title="Refresh forecast">↻</button>
+      </div>
+    </header>
+
+    
+<section class="location-bar">
+  <div class="location-title">
+    <span class="pin">⌖</span>
+    <div>
+      <b id="placeName">Ipil, Zamboanga Sibugay, Philippines</b>
+      <small id="coordinates">7.78° N, 122.59° E</small>
+    </div>
+  </div>
+
+  <form id="locationForm" class="location-form">
+    <input
+      id="placeInput"
+      type="text"
+      placeholder="Search any city or province in the Philippines..."
+      aria-label="Search Philippine location"
+      autocomplete="off"
+    >
+
+    <button type="submit">Search</button>
+
+    <button
+      type="button"
+      id="locateBtn"
+      class="secondary-btn"
+      title="Use my location"
+    >◎</button>
+  </form>
+</section>
+
+<div id="searchResults" class="search-results" hidden></div>
+
+
+    <section class="hero-card">
+      <div class="hero-copy">
+        <p class="eyebrow light">CURRENT CONDITIONS</p>
+        <h2 id="currentTemp">--°</h2>
+        <p id="currentDescription">Loading weather…</p>
+
+        <div class="hero-meta">
+          <span id="currentTime">Waiting for data</span>
+          <span>•</span>
+          <span id="currentWind">Wind -- km/h</span>
+        </div>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <div class="sun"></div>
+        <div class="cloud cloud-one"></div>
+        <div class="cloud cloud-two"></div>
+        <div class="wave wave-one"></div>
+        <div class="wave wave-two"></div>
+        <div class="wave wave-three"></div>
+      </div>
+
+      <div class="hero-footer">
+        <span>☀</span>
+        <span id="daySummary">Checking today’s conditions…</span>
+      </div>
+    </section>
+
+    <section class="section-heading">
+      <div>
+        <p class="eyebrow">AT A GLANCE</p>
+        <h2>Sea & weather indicators</h2>
+      </div>
+      <span class="updated" id="updatedLabel">Fetching data…</span>
+    </section>
+
+    <section class="metrics-grid">
+
+      <article class="metric-card">
+        <div class="metric-top">
+          <span>Wind speed</span>
+          <span class="metric-icon wind">↗</span>
+        </div>
+        <strong id="windValue">-- <small>km/h</small></strong>
+        <p id="windStatus" class="metric-status">Waiting for data</p>
+      </article>
+
+      <article class="metric-card">
+        <div class="metric-top">
+          <span>Wave height</span>
+          <span class="metric-icon wave-icon">〰</span>
+        </div>
+        <strong id="waveValue">-- <small>m</small></strong>
+        <p id="waveStatus" class="metric-status">Waiting for data</p>
+      </article>
+
+      <article class="metric-card">
+        <div class="metric-top">
+          <span>Wave period</span>
+          <span class="metric-icon period">◷</span>
+        </div>
+        <strong id="periodValue">-- <small>s</small></strong>
+        <p class="metric-status">Time between waves</p>
+      </article>
+
+      <article class="metric-card">
+        <div class="metric-top">
+          <span>Rain probability</span>
+          <span class="metric-icon rain">☂</span>
+        </div>
+        <strong id="rainValue">-- <small>%</small></strong>
+        <p id="rainStatus" class="metric-status">Waiting for data</p>
+      </article>
+
+      <article class="metric-card">
+        <div class="metric-top">
+          <span>Air humidity</span>
+          <span class="metric-icon humidity">💧</span>
+        </div>
+        <strong id="humidityValue">-- <small>%</small></strong>
+        <p class="metric-status">Relative humidity</p>
+      </article>
+
+      <article class="metric-card">
+        <div class="metric-top">
+          <span>Wind gusts</span>
+          <span class="metric-icon gust">➤</span>
+        </div>
+        <strong id="gustValue">-- <small>km/h</small></strong>
+        <p id="gustStatus" class="metric-status">Peak wind gust</p>
+      </article>
+
+    </section>
+
+    <section class="section-heading" id="marine">
+      <div>
+        <p class="eyebrow">OCEAN OUTLOOK</p>
+        <h2>Marine conditions</h2>
+      </div>
+      <span class="updated">Live model estimate</span>
+    </section>
+
+    <section class="marine-details">
+      <div class="detail-card">
+        <span>Wave direction</span>
+        <b id="waveDirection">--</b>
+        <small>Direction waves come from</small>
+      </div>
+
+      <div class="detail-card">
+        <span>Wind direction</span>
+        <b id="windDirection">--</b>
+        <small>Direction wind comes from</small>
+      </div>
+
+      <div class="detail-card">
+        <span>Sea surface temperature</span>
+        <b id="seaTemp">--</b>
+        <small>Ocean surface estimate</small>
+      </div>
+
+      <div class="detail-card">
+        <span>Visibility</span>
+        <b id="visibility">--</b>
+        <small>Estimated visibility</small>
+      </div>
+    </section>
+
+    <section class="section-heading" id="forecast">
+      <div>
+        <p class="eyebrow">UPCOMING CONDITIONS</p>
+        <h2>Hourly forecast</h2>
+      </div>
+      <span class="updated">Next 24 hours</span>
+    </section>
+
+    <section class="forecast-card">
+      <div class="forecast-head">
+        <span>Local time</span>
+        <span>Sky</span>
+        <span>Wind</span>
+        <span>Waves</span>
+        <span>Rain</span>
+      </div>
+
+      <div id="hourlyForecast">
+        <div class="loading-row">Loading hourly forecast…</div>
+      </div>
+    </section>
+
+    <section class="section-heading">
+      <div>
+        <p class="eyebrow">PLAN AHEAD</p>
+        <h2>7-day weather outlook</h2>
+      </div>
+      <span class="updated">Daily forecast</span>
+    </section>
+
+    <section class="daily-grid" id="dailyForecast">
+      <div class="loading-row">Loading 7-day forecast…</div>
+    </section>
+
+    <section class="section-heading" id="trends">
+      <div>
+        <p class="eyebrow">WEATHER TRENDS</p>
+        <h2>Next 24 hours</h2>
+      </div>
+      <span class="updated">Hourly data · local time</span>
+    </section>
+
+    <section class="chart-grid">
+      <article class="chart-card">
+        <h3>Wind speed <small>km/h</small></h3>
+        <canvas id="windChart" height="150"></canvas>
+      </article>
+
+      <article class="chart-card">
+        <h3>Wave height <small>meters</small></h3>
+        <canvas id="waveChart" height="150"></canvas>
+      </article>
+    </section>
+
+    <section class="safety-panel" id="safety">
+      <div class="safety-symbol">!</div>
+
+      <div>
+        <h3 id="safetyTitle">Before you go</h3>
+        <p id="safetyMessage">
+          Check official marine warnings, tell someone your route,
+          and carry communication and safety equipment.
+        </p>
+      </div>
+
+      <span class="safety-tag" id="safetyTag">Safety first</span>
+    </section>
+
+    <div class="disclaimer">
+      <b>Important:</b> SeaSafe is an educational forecast dashboard,
+      not an official warning, navigation, or rescue service.
+      Open-Meteo marine model coverage and accuracy can be limited near coastlines.
+      Check PAGASA, the Philippine Coast Guard, and local authorities before departure.
+    </div>
+
+    <footer>
+      SeaSafe · Weather data: Open-Meteo Forecast API & Marine API · Geocoding: Open-Meteo
+    </footer>
+
+  </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
